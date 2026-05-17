@@ -1,267 +1,273 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowRight,
-  BookOpen,
+  Bot,
   CheckCircle2,
-  Cpu,
+  CloudCog,
   FileText,
-  Fingerprint,
-  Landmark,
-  LockKeyhole,
+  Github,
+  GraduationCap,
+  MonitorCheck,
   Network,
-  Route,
   ShieldCheck,
-  Sparkles,
+  TerminalSquare,
 } from 'lucide-react';
 import './styles.css';
 
-const exhibits = [
+const projects = [
   {
-    era: '1969',
-    title: 'The Network Opens',
-    icon: Network,
-    claim: 'Security becomes a new kind of problem when machines begin trusting distant machines.',
-    artifact: 'ARPANET first message log',
+    title: 'AI Help Desk Triage Console',
+    status: 'Project concept',
+    focus: 'Support operations',
     detail:
-      'The first ARPANET message made networked computing real. The exhibit begins here because cybersecurity is not just about malware; it is about trust stretched across distance.',
-    source: 'DARPA',
+      'A realistic ticket dashboard that uses AI to summarize user issues, suggest first-response steps, and flag incidents that need escalation.',
+    tools: ['React', 'Node.js', 'OpenAI workflow planning', 'ITIL thinking'],
   },
   {
-    era: '1971',
-    title: 'Self-Replication Appears',
-    icon: Cpu,
-    claim: 'The Creeper/Reaper story turns a network experiment into a warning about autonomous code.',
-    artifact: 'Creeper worm and Reaper remover',
+    title: 'Microsoft 365 Migration Runbook',
+    status: 'Developing work sample',
+    focus: 'Identity and cloud admin',
     detail:
-      'Early worm behavior showed that code could move through connected systems. The defensive answer arrived almost immediately: find, contain, remove.',
-    source: 'Guinness World Records',
+      'A guided migration plan for users, mailboxes, groups, permissions, MFA, and post-migration support documentation.',
+    tools: ['Microsoft 365', 'Azure Entra ID', 'PowerShell', 'Documentation'],
   },
   {
-    era: '1988',
-    title: 'The Internet Gets Hurt',
-    icon: Sparkles,
-    claim: 'The Morris Worm makes computer security a public, legal, and operational concern.',
-    artifact: 'Morris Worm case',
+    title: 'Small Business VPN + Backup Plan',
+    status: 'Portfolio case study',
+    focus: 'Secure infrastructure',
     detail:
-      'A program intended to measure the internet spread widely enough to become a landmark incident. It exposed the cost of small assumptions in shared systems.',
-    source: 'FBI',
-  },
-  {
-    era: '2000s',
-    title: 'Defense Becomes Routine',
-    icon: LockKeyhole,
-    claim: 'Security shifts from emergency response to daily administration, patching, identity, and monitoring.',
-    artifact: 'Patch cycles, firewalls, SIEM dashboards',
-    detail:
-      'As businesses moved online, security became a normal operating discipline. The system administrator became one of the museum story’s quiet central figures.',
-    source: 'Operational synthesis',
-  },
-  {
-    era: '2018',
-    title: 'Critical Infrastructure Enters Frame',
-    icon: Landmark,
-    claim: 'CISA formalizes cyber defense as infrastructure protection, not just IT cleanup.',
-    artifact: 'Cybersecurity and Infrastructure Security Agency Act',
-    detail:
-      'The creation of CISA made the connection between software systems, physical systems, government, and private-sector coordination much harder to ignore.',
-    source: 'CISA',
-  },
-  {
-    era: '2020',
-    title: 'Trust Becomes Conditional',
-    icon: Fingerprint,
-    claim: 'Zero trust reframes access around continuous verification instead of network location.',
-    artifact: 'NIST SP 800-207',
-    detail:
-      'The modern museum turn is conceptual: assume breach, verify explicitly, limit access, and design systems around identity, devices, telemetry, and policy.',
-    source: 'NIST',
-  },
-  {
-    era: '2024',
-    title: 'Governance Joins the Core',
-    icon: ShieldCheck,
-    claim: 'NIST CSF 2.0 adds Govern, making leadership and accountability part of cyber practice.',
-    artifact: 'NIST Cybersecurity Framework 2.0',
-    detail:
-      'Cybersecurity becomes an organizational language. Risk, responsibility, and resilience are no longer side notes; they shape the whole tour.',
-    source: 'NIST',
+      'A planned network design for secure remote access, backup testing, patch schedules, and monitoring for a small professional office.',
+    tools: ['VPN design', 'Backups', 'Network segmentation', 'Security monitoring'],
   },
 ];
 
-const companionRoutes = [
+const skills = [
+  'Windows and Linux administration fundamentals',
+  'Networking: DNS, DHCP, VPNs, firewalls, and segmentation',
+  'Cloud identity: Microsoft 365, Azure/Entra ID, MFA, and access policy',
+  'Automation mindset with PowerShell, Node.js, GitHub Actions, and AI-assisted workflows',
+  'Security operations: patching, backups, logging, incident notes, and recovery planning',
+  'Professional communication: runbooks, support notes, user-facing explanations, and technical resumes',
+];
+
+const research = [
   {
-    label: 'Proof Room',
-    icon: FileText,
-    text:
-      'Primary sources anchor the exhibit: DARPA for ARPANET, FBI for the Morris Worm, CISA for infrastructure, and NIST for zero trust and CSF 2.0.',
+    label: 'System Administrator',
+    source: 'BLS and IT role research',
+    point:
+      'The work is about reliable systems: accounts, servers, network services, updates, backups, troubleshooting, and user support.',
   },
   {
-    label: 'Operator Room',
-    icon: ShieldCheck,
-    text:
-      'This route follows the practical work: inventory, patching, identity, network segmentation, monitoring, incident response, and governance.',
+    label: 'Cloud Administrator',
+    source: 'Microsoft Learn role expectations',
+    point:
+      'Modern infrastructure roles require identity, cloud resources, automation, monitoring, and secure access management.',
   },
   {
-    label: 'AI Process Room',
-    icon: BookOpen,
-    text:
-      'The build process used AI as a research, planning, visual, drafting, critique, and implementation assistant, with human direction over scope and quality.',
+    label: 'Cybersecurity Operations',
+    source: 'NIST NICE and security framework research',
+    point:
+      'Security-focused admins need to understand risk, access control, logging, incident response, and resilience.',
   },
 ];
 
-const principles = [
-  'Design style: Swiss editorial modernism with a security operations edge.',
-  'Brand archetype: Sage, because the exhibit teaches visitors to read systems clearly.',
-  'Cialdini principle: Curiosity gap plus commitment. Visitors choose a route, then each exhibit answers the pressure created by the previous one.',
+const aiWorkflow = [
+  'Studied the course design framework before building.',
+  'Researched system administration, cloud administration, and cybersecurity operations roles.',
+  'Used AI to compare portfolio directions and choose a credible aspirational identity.',
+  'Used AI to draft project concepts, then revised them to stay realistic for an early-career student.',
+  'Generated one visual asset to support the professional identity.',
+  'Built, tested, revised, and documented the portfolio with a repeatable workflow.',
 ];
 
 function App() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const active = exhibits[activeIndex];
-  const progress = useMemo(() => `${activeIndex + 1}`.padStart(2, '0'), [activeIndex]);
+  const [activeProject, setActiveProject] = useState(0);
+  const project = projects[activeProject];
 
   return (
     <main>
       <header className="site-header">
-        <a href="#top" className="brand">
-          <span className="brand-mark">RC</span>
-          <span>Rise of Cybersecurity</span>
+        <a href="#top" className="brand" aria-label="Portfolio home">
+          <span className="brand-mark">AW</span>
+          <span>AI Infrastructure Portfolio</span>
         </a>
-        <nav aria-label="Museum navigation">
-          <a href="#route">Route</a>
-          <a href="#exhibits">Exhibits</a>
-          <a href="#proof">Proof</a>
-          <a href="#process">Process</a>
+        <nav aria-label="Main navigation">
+          <a href="#direction">Direction</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#process">AI Process</a>
         </nav>
       </header>
 
       <section className="hero" id="top">
-        <img src="images/cybersecurity-museum-hero.png" alt="" className="hero-image" />
+        <img src="images/portfolio-ops-hero.png" alt="" className="hero-image" />
         <div className="hero-shade" />
         <div className="hero-copy">
-          <p className="eyebrow">Digital Museum / Guided Exhibit</p>
-          <h1>The Rise of Cybersecurity</h1>
+          <p className="eyebrow">Aspirational Professional Portfolio</p>
+          <h1>Future AI-Assisted System Administrator</h1>
           <p className="lede">
-            A guided tour through the moment computers stopped being isolated tools and became
-            infrastructure that had to be defended.
+            I am building toward a role where I help organizations keep their users, networks,
+            cloud tools, and security controls reliable, documented, and ready for real work.
           </p>
           <div className="hero-actions">
-            <a href="#route" className="button primary">
-              Start the tour <ArrowRight size={18} />
+            <a href="#projects" className="button primary">
+              View projects <ArrowRight size={18} />
             </a>
             <a href="#process" className="button secondary">
-              View process <Route size={18} />
+              See AI workflow <Bot size={18} />
             </a>
           </div>
         </div>
-        <aside className="hero-panel" aria-label="Museum thesis">
-          <span>Thesis</span>
+        <aside className="hero-panel" aria-label="Career target">
+          <span>Career Target</span>
           <p>
-            Cybersecurity grows from a technical afterthought into an operating system for trust:
-            network by network, incident by incident, policy by policy.
+            Entry-level system administration and infrastructure support in the NYC/NJ area, growing
+            toward cloud, cybersecurity operations, and automation.
           </p>
         </aside>
       </section>
 
-      <section className="route-section" id="route">
-        <div className="section-kicker">Main Route</div>
+      <section className="direction" id="direction">
+        <div className="section-kicker">Professional Direction</div>
         <div className="section-heading">
-          <h2>Follow one argument, not a pile of facts.</h2>
+          <h2>Becoming a dependable operator for modern infrastructure.</h2>
           <p>
-            The tour moves from connection, to exploitation, to routine defense, to governance.
-            Companion rooms give proof and process without breaking the chronology.
+            This portfolio is aspirational, not fake. It presents the person I am working to
+            become: a calm, practical technologist who can support users, document systems,
+            automate repeatable work, and use AI carefully as part of a professional workflow.
           </p>
         </div>
-        <div className="route-grid">
-          {exhibits.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <button
-                className={`route-stop ${activeIndex === index ? 'active' : ''}`}
-                key={item.title}
-                onClick={() => setActiveIndex(index)}
-              >
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <Icon size={22} />
-                <strong>{item.title}</strong>
-                <small>{item.era}</small>
-              </button>
-            );
-          })}
+        <div className="research-grid">
+          {research.map((item) => (
+            <article className="research-card" key={item.label}>
+              <span>{item.source}</span>
+              <h3>{item.label}</h3>
+              <p>{item.point}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="feature-exhibit" id="exhibits">
-        <div className="exhibit-index">{progress}</div>
-        <div>
-          <p className="eyebrow">Featured Exhibit / {active.era}</p>
-          <h2>{active.title}</h2>
-          <p className="claim">{active.claim}</p>
-        </div>
-        <div className="artifact-card">
-          <span>Artifact</span>
-          <h3>{active.artifact}</h3>
-          <p>{active.detail}</p>
-          <small>Research anchor: {active.source}</small>
+      <section className="project-lab" id="projects">
+        <div className="section-kicker">Selected Work / Concepts</div>
+        <div className="lab-grid">
+          <div>
+            <h2>Projects that match the role I want.</h2>
+            <p>
+              These are realistic early-career portfolio pieces: not inflated job history, but
+              focused demonstrations of the problems I want to learn how to solve well.
+            </p>
+            <div className="project-tabs" role="tablist" aria-label="Project concepts">
+              {projects.map((item, index) => (
+                <button
+                  key={item.title}
+                  className={activeProject === index ? 'active' : ''}
+                  onClick={() => setActiveProject(index)}
+                  type="button"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                  <span>{item.focus}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <article className="project-card">
+            <span>{project.status}</span>
+            <h3>{project.title}</h3>
+            <p>{project.detail}</p>
+            <div className="tool-row">
+              {project.tools.map((tool) => (
+                <small key={tool}>{tool}</small>
+              ))}
+            </div>
+          </article>
         </div>
       </section>
 
-      <section className="companion" id="proof">
-        <div className="section-kicker">Companion Routes</div>
-        <div className="section-heading">
-          <h2>Branch when a question needs proof.</h2>
+      <section className="skills" id="skills">
+        <div className="section-kicker">Skills And Tools</div>
+        <div className="section-heading compact">
+          <h2>What I am practicing now.</h2>
           <p>
-            The reference museum uses side routes without losing the main thread. This site uses
-            the same pattern: proof, operators, and process are available, but the timeline remains
-            the spine.
+            The site presents a future direction, but the skill list stays believable for a student:
+            foundations first, then cloud, security, automation, and documentation.
           </p>
         </div>
-        <div className="companion-grid">
-          {companionRoutes.map((route) => {
-            const Icon = route.icon;
-            return (
-              <article className="companion-card" key={route.label}>
-                <Icon size={24} />
-                <h3>{route.label}</h3>
-                <p>{route.text}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="system" id="process">
-        <div>
-          <div className="section-kicker">Design System</div>
-          <h2>Visual logic, emotional logic, engagement logic.</h2>
-        </div>
-        <div className="system-list">
-          {principles.map((principle) => (
-            <p key={principle}>
-              <CheckCircle2 size={18} />
-              {principle}
+        <div className="skill-list">
+          {skills.map((skill) => (
+            <p key={skill}>
+              <CheckCircle2 size={19} />
+              {skill}
             </p>
           ))}
         </div>
       </section>
 
-      <section className="process-log">
-        <div className="section-kicker">AI Orchestration</div>
-        <h2>Structured workflow used for the build.</h2>
+      <section className="proof-strip">
+        <article>
+          <Network size={26} />
+          <h3>Systems</h3>
+          <p>Reliable users, devices, networks, cloud services, and documentation.</p>
+        </article>
+        <article>
+          <ShieldCheck size={26} />
+          <h3>Security</h3>
+          <p>Patch discipline, identity controls, backup testing, and incident notes.</p>
+        </article>
+        <article>
+          <TerminalSquare size={26} />
+          <h3>Automation</h3>
+          <p>Scripts, runbooks, CI/CD basics, and AI-supported troubleshooting.</p>
+        </article>
+        <article>
+          <MonitorCheck size={26} />
+          <h3>Support</h3>
+          <p>Clear communication with users, managers, and technical teams.</p>
+        </article>
+      </section>
+
+      <section className="process" id="process">
+        <div>
+          <p className="eyebrow">AI Orchestration</p>
+          <h2>AI was used as a workflow partner, not a shortcut.</h2>
+          <p>
+            The process followed the course framework: research first, plan second, build third,
+            then revise. AI helped with comparison, drafting, visual direction, and critique, while
+            the final choices stayed human-directed.
+          </p>
+        </div>
         <ol>
-          <li>Studied the required design framework, reference repository, and example museum.</li>
-          <li>Selected a topic with a real historical arc and operational relevance.</li>
-          <li>Researched primary anchors from DARPA, FBI, CISA, and NIST.</li>
-          <li>Planned the route as chronology first, companion rooms second.</li>
-          <li>Generated one hero image, then built the React interface around it.</li>
-          <li>Documented design choices, AI use, research, and revision logic in README.</li>
+          {aiWorkflow.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
         </ol>
       </section>
 
+      <section className="presentation">
+        <FileText size={28} />
+        <h2>Five-minute presentation focus.</h2>
+        <p>
+          I will show the portfolio, explain the system administration direction, describe the
+          research behind it, walk through the project concepts, and explain how AI helped me plan,
+          build, review, and improve the site.
+        </p>
+        <div className="presentation-links">
+          <a href="https://github.com/19dubzero19/museum-" target="_blank" rel="noreferrer">
+            <Github size={18} /> GitHub repository
+          </a>
+          <a href="#top">
+            <GraduationCap size={18} /> Return to top
+          </a>
+        </div>
+      </section>
+
       <footer>
-        <p>Built as an informational museum experience with React, narrative planning, and AI-directed design support.</p>
-        <a href="#top">Return to entry</a>
+        <p>Designed as an aspirational but believable professional portfolio for an early-career infrastructure path.</p>
+        <span>
+          <CloudCog size={18} />
+          React + Vite + AI-directed process
+        </span>
       </footer>
     </main>
   );
