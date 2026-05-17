@@ -137,7 +137,7 @@ function App() {
       </header>
 
       <section className="hero" id="top">
-        <img src="/images/cybersecurity-museum-hero.png" alt="" className="hero-image" />
+        <img src="images/cybersecurity-museum-hero.png" alt="" className="hero-image" />
         <div className="hero-shade" />
         <div className="hero-copy">
           <p className="eyebrow">Digital Museum / Guided Exhibit</p>
